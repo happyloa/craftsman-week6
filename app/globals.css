@@ -584,7 +584,7 @@
   min-height: 93px;
   gap: 16px;
 }
-.footer-inner p {
+.footer-inner > p {
   font-size: 14px;
   line-height: 16px;
   color: var(--color-muted-inverse);
@@ -1093,7 +1093,7 @@ html:has(.cart-preview) {
     gap: 0;
     padding-block: 23px 24px;
   }
-  .footer-inner p {
+  .footer-inner > p {
     order: 2;
     margin-top: 48px;
   }
