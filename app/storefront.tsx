@@ -81,6 +81,7 @@ function ProductCard({
         .join(" ")}
       style={style}
       data-product={id}
+      data-aos={options.catalog ? "fade-up" : undefined}
     >
       <Link href={"/products/" + id}>
         <div className="product-card-image">
@@ -255,7 +256,11 @@ export function ProductDetail({
         </div>
       </div>
       {related && (
-        <section className="related" aria-labelledby="related-heading">
+        <section
+          className="related"
+          aria-labelledby="related-heading"
+          data-aos="fade-up"
+        >
           <h2 className="site-container" id="related-heading">
             You might also like…
           </h2>

@@ -79,6 +79,19 @@
   width: min(calc(100% - var(--gutter) * 2), var(--container-width));
   margin-inline: auto;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-aos="fade-up"].aos-init.aos-animate:not(:focus-within) {
+    transition:
+      opacity 350ms ease-out,
+      transform 350ms ease-out;
+  }
+
+  [data-aos="fade-up"].aos-init:not(.aos-animate, :focus-within) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 .brand {
   display: inline-block;
   width: max-content;

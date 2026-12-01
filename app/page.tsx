@@ -34,7 +34,7 @@ export default function Home() {
           aria-label="From the studio"
         >
           {featureStories.map((story) => (
-            <article className="feature" key={story.id}>
+            <article className="feature" data-aos="fade-up" key={story.id}>
               <img
                 src={"/images/" + story.image}
                 alt={story.alt}
@@ -50,10 +50,10 @@ export default function Home() {
         </section>
         <section className="artist" aria-label="Art director">
           <div className="site-container artist-inner">
-            <blockquote>
+            <blockquote data-aos="fade-up">
               “I want to make the life more simple by crafts.”
             </blockquote>
-            <div className="artist-bio">
+            <div className="artist-bio" data-aos="fade-up">
               <p>Art Director</p>
               <h2>Hsiao-Ming Chen</h2>
               <div className="artist-links">
@@ -63,7 +63,11 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="home-products" aria-label="Featured products">
+        <section
+          className="home-products"
+          aria-label="Featured products"
+          data-aos="fade-up"
+        >
           <ProductRail
             items={[
               "tatami-cup",
