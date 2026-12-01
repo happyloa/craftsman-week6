@@ -40,7 +40,7 @@ export function Icon({
 export function Brand({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`brand ${className}`}>
-      CRAFTsMAN
+      Craftsman
     </Link>
   );
 }

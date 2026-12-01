@@ -8,7 +8,6 @@ import {
   cartTotals,
   EmptyCheckout,
   PolicyLinks,
-  sampleCart,
   Totals,
   useShop,
   type Cart,
@@ -54,10 +53,10 @@ export function Checkout({
   expandSummary: boolean;
   expandDetails: boolean;
 }) {
-  const { items, shipping } = useShop();
+  const { items, sampleItems, shipping } = useShop();
   const payment = step === "payment";
   const query = demo ? "?demo=1" : "";
-  const order = demo ? sampleCart : items;
+  const order = demo ? sampleItems : items;
   return (
     <main className="checkout-container">
       <header className="checkout-header">
@@ -361,7 +360,7 @@ function PaymentForm({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.currentTarget.reset();
-    if (!query) clearCart();
+    clearCart(Boolean(query));
     setShipping(null);
     router.push("/checkout/complete");
   }

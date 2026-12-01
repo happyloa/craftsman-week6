@@ -35,7 +35,10 @@ const previews = [
 
 export default function DesignSystem() {
   return (
-    <main className="site-container max-w-4xl space-y-10 py-10 sm:py-16">
+    <main
+      lang="zh-Hant"
+      className="site-container max-w-4xl space-y-10 py-10 sm:py-16"
+    >
       <header className="space-y-3">
         <Brand />
         <h1 className="text-section leading-tight">Design System</h1>

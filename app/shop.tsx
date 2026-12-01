@@ -28,14 +28,16 @@ export type Shipping = {
   city: string;
   address: string;
 };
-export const sampleCart: Cart = { "tatami-cup": 1, "baifan-bowl": 2 };
+const sampleCart: Cart = { "tatami-cup": 1, "baifan-bowl": 2 };
 
 const cartKey = "craftsman-cart-v1";
 const ShopContext = createContext<{
   items: Cart;
+  sampleItems: Cart;
+  setSampleQuantity: (id: ProductId, quantity: number) => void;
   setQuantity: (id: ProductId, quantity: number) => void;
   addItem: (id: ProductId, quantity: number) => void;
-  clearCart: () => void;
+  clearCart: (demo: boolean) => void;
   openCart: () => void;
   shipping: Shipping | null;
   setShipping: (shipping: Shipping | null) => void;
@@ -77,6 +79,7 @@ export function cartTotals(items: Cart) {
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Cart>({});
+  const [sampleItems, setSampleItems] = useState<Cart>(sampleCart);
   const [ready, setReady] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [shipping, setShipping] = useState<Shipping | null>(null);
@@ -114,9 +117,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     <ShopContext.Provider
       value={{
         items,
+        sampleItems,
+        setSampleQuantity: (id, quantity) =>
+          setSampleItems((current) => updateQuantity(current, id, quantity)),
         setQuantity,
         addItem,
-        clearCart: () => setItems({}),
+        clearCart: (demo) => (demo ? setSampleItems(sampleCart) : setItems({})),
         openCart: () => setCartOpen(true),
         shipping,
         setShipping,
@@ -491,18 +497,12 @@ function CartPanel({
 
 export function CartPreview({ demo }: { demo: boolean }) {
   const shop = useShop();
-  const [sample, setSample] = useState(sampleCart);
   return (
     <div className="cart-preview">
       <div className="cart-veil" />
       <CartPanel
-        items={demo ? sample : shop.items}
-        setQuantity={
-          demo
-            ? (id, quantity) =>
-                setSample((current) => updateQuantity(current, id, quantity))
-            : shop.setQuantity
-        }
+        items={demo ? shop.sampleItems : shop.items}
+        setQuantity={demo ? shop.setSampleQuantity : shop.setQuantity}
         demo={demo}
       />
     </div>
