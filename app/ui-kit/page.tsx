@@ -13,6 +13,7 @@ const colors = [
 ];
 
 const previews = [
+  ["Reference", "/reference", "518"],
   ["首頁", "/", "1280 / 360"],
   ["商品列表", "/products", "1280 / 360"],
   ["Tatami Cup", "/products/tatami-cup", "1280 / 360"],

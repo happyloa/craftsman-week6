@@ -61,6 +61,8 @@ function ProductCard({
   options?: CardOptions;
 }) {
   const product: Product = products[id];
+  const previousPrice =
+    options.home && id === "baifan-bowl" ? undefined : product.oldPrice;
   const [column, row] = positions[id];
   const style = {
     "--card-height": product.height + "px",
@@ -78,6 +80,7 @@ function ProductCard({
         .filter(Boolean)
         .join(" ")}
       style={style}
+      data-product={id}
     >
       <Link href={"/products/" + id}>
         <div className="product-card-image">
@@ -86,19 +89,14 @@ function ProductCard({
             alt=""
             loading={row === 1 && options.catalog ? "eager" : "lazy"}
           />
-          {product.oldPrice && <span className="sale-label">On Sale</span>}
+          {previousPrice && <span className="sale-label">On Sale</span>}
         </div>
         <h3>
           {options.home && id === "sumo-vase"
             ? "Brotherhood Vase"
             : product.name}
         </h3>
-        <Price
-          amount={product.price}
-          previous={
-            options.home && id === "baifan-bowl" ? undefined : product.oldPrice
-          }
-        />
+        <Price amount={product.price} previous={previousPrice} />
       </Link>
     </li>
   );

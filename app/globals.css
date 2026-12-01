@@ -910,7 +910,7 @@ html:has(.cart-preview) {
   }
   .features {
     gap: 24px;
-    padding-block: 48px;
+    padding-block: 48px 47px;
   }
   .feature {
     display: flex;
@@ -1052,6 +1052,10 @@ html:has(.cart-preview) {
   .related h2 {
     line-height: 38px;
     margin-bottom: 16px;
+  }
+  .related [data-product="baifan-bowl"] del,
+  .related [data-product="couple-collection"] {
+    display: none;
   }
 
   .newsletter-inner {
