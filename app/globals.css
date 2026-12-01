@@ -536,9 +536,11 @@
 }
 
 .newsletter {
+  --newsletter-shade: transparent;
   color: white;
-  background: var(--color-ink) url("/images/footer.jpg") center / cover
-    no-repeat;
+  background:
+    linear-gradient(var(--newsletter-shade), var(--newsletter-shade)),
+    var(--color-ink) url("/images/footer.jpg") center / cover no-repeat;
 }
 .newsletter-inner {
   height: 400px;
@@ -1071,6 +1073,9 @@ html:has(.cart-preview) {
     display: none;
   }
 
+  .newsletter {
+    --newsletter-shade: rgb(0 0 0 / 37.54%);
+  }
   .newsletter-inner {
     height: 224px;
     padding-top: 24px;
