@@ -22,7 +22,7 @@
     "vinext": "latest"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1",
+    "@cloudflare/vite-plugin": "1.72.1",
     "@tailwindcss/postcss": "latest",
     "@types/aos": "3.0.8",
     "@types/node": "latest",
@@ -33,7 +33,7 @@
     "tailwindcss": "latest",
     "typescript": "latest",
     "vite": "latest",
-    "wrangler": "latest"
+    "wrangler": "4.172.1"
   },
   "type": "module",
   "scripts": {
