@@ -1,8 +1,19 @@
 # CRAFTsMAN 陶藝電商
 
-六角學院切版直播班第六週作業。使用 Vinext、React、Tailwind CSS 4 和 TypeScript，依 Adobe XD 實作桌機與手機版陶藝電商。
+六角學院切版直播班第六週作業。依 Adobe XD 製作桌機和手機版陶藝電商，使用 Vinext、React、Tailwind CSS 4 和 TypeScript。
 
-[線上展示](https://craftsman-week6.piafyoyo06.workers.dev/) · [UI Kit](https://craftsman-week6.piafyoyo06.workers.dev/ui-kit) · [Adobe XD 設計稿](https://xd.adobe.com/view/b251d34b-5ec0-4978-7793-0fd19c2eaad1-c460/) · [課程素材](https://github.com/hexschool/webLayoutTraining1st/tree/master/week6)
+[線上展示](https://craftsman-week6.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/b251d34b-5ec0-4978-7793-0fd19c2eaad1-c460/) · [課程素材](https://github.com/hexschool/webLayoutTraining1st/tree/master/week6) · [UI Kit](https://craftsman-week6.piafyoyo06.workers.dev/ui-kit)
+
+## 本機開發
+
+建議使用 `.nvmrc` 指定的 Node.js 24。
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run verify` 執行 TypeScript 檢查並產出 Workers 建置結果。建置後執行 `npm run preview`，可用 Wrangler 預覽正式建置。
 
 ## 頁面與流程
 
@@ -28,17 +39,6 @@
 - 文字反白採品牌綠底與白字，桌機頁面與購物車使用細捲軸。版型對照 1280 px 桌機及 360 px 手機畫板，手機的訂單摘要與付款明細展開狀態可在 UI Kit 直接開啟。
 - 分頁圖示沿用品牌綠與 Raleway 斜體字標。首頁專題、商品列表和推薦區使用 AOS 淡入，每區進入視窗時播放一次，並尊重系統的減少動態效果設定。
 
-## 本機執行
+## 部署
 
-建議使用 `.nvmrc` 指定的 Node.js 24。
-
-```sh
-npm ci
-npm run dev
-```
-
-`npm run verify` 執行 TypeScript 檢查並產出 Workers 建置結果。建置後執行 `npm run preview`，可用 Wrangler 預覽正式建置。
-
-## Cloudflare Workers
-
-Workers Builds 使用 GitHub 的 `main` 分支與 repo 根目錄，建置指令為 `npm run verify`，部署指令為 `npm run deploy`。有部署權限時，也可在本機建置後執行部署指令。
+GitHub Actions 會驗證推送到 `main` 的提交，以及以 `main` 為目標的 Pull Request。 Workers Builds 使用 GitHub 的 `main` 分支與 repo 根目錄，建置指令為 `npm run verify`，部署指令為 `npm run deploy`。有部署權限時，也可在本機建置後執行部署指令。
