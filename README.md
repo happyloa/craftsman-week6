@@ -37,7 +37,7 @@ npm ci
 npm run dev
 ```
 
-`npm run verify` 執行 TypeScript 檢查並產出 Workers 建置結果。建置後執行 `npm run start`，可用 Wrangler 預覽正式建置。
+`npm run verify` 執行 TypeScript 檢查並產出 Workers 建置結果。建置後執行 `npm run preview`，可用 Wrangler 預覽正式建置。
 
 ## Cloudflare Workers
 
