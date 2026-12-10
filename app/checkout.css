@@ -235,7 +235,7 @@
   }
   .summary-content {
     display: none;
-    padding: 16px 16px 7px;
+    padding: 16px 16px 6px;
   }
   .summary-content--open {
     display: block;
@@ -278,7 +278,6 @@
   }
   .payment-disclosure button {
     grid-template-columns: 58px minmax(0, 168px) 1fr;
-    min-height: 55px;
   }
   .payment-disclosure--open button {
     grid-template-columns: 1fr auto;
