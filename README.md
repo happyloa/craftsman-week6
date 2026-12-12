@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-`npm run verify` 執行 TypeScript 檢查並產出 Workers 建置結果。建置後執行 `npm run preview`，可用 Wrangler 預覽正式建置。
+專案已包含 Cloudflare CLI（`cf`），不必另外全域安裝。`npm run dev` 會透過 `cf dev` 啟動開發伺服器。執行 `npm run verify` 檢查 TypeScript 並建置 Worker，再用 `npm run preview` 在本機預覽建置結果。
 
 ## 頁面與流程
 
@@ -41,4 +41,6 @@ npm run dev
 
 ## 部署
 
-GitHub Actions 會驗證推送到 `main` 的提交，以及以 `main` 為目標的 Pull Request。 Workers Builds 使用 GitHub 的 `main` 分支與 repo 根目錄，建置指令為 `npm run verify`，部署指令為 `npm run deploy`。有部署權限時，也可在本機建置後執行部署指令。
+Worker 設定位於 `cloudflare.config.ts`。GitHub Actions 會在推送到 `main` 或開啟以 `main` 為目標的 Pull Request 時，執行 `npm run verify` 和 `npm run deploy -- --dry-run`，檢查部署檔案但不會上傳。
+
+Workers Builds 使用 GitHub 的 `main` 分支，在專案根目錄執行 `npm run verify`，再以 `npm run deploy` 部署 `.cloudflare/output/v1/` 的建置結果。若要從本機部署，請先登入有部署權限的 Cloudflare 帳號。每次修改後都要重新建置，因為 `cf deploy --prebuilt` 會直接使用上次建置的檔案。
