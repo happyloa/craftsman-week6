@@ -1,45 +1,56 @@
 import type { Metadata } from "next";
-import styles from "./reference.module.css";
 
 export const metadata: Metadata = { title: "Reference" };
 
 export default function ReferencePage() {
   return (
-    <main className={styles.board}>
+    <main className="mx-auto min-h-[580px] max-w-[518px] px-[clamp(25px,13.71vw,71px)] py-16 text-black [font-family:Helvetica_Neue,Helvetica,Arial,sans-serif]">
       <h1 className="sr-only">Reference</h1>
-      <section className={styles.icons}>
-        <h2>Icon</h2>
-        <div className={styles.entries}>
-          <h3>Material Design Icons</h3>
-          <a href="https://fonts.google.com/icons">
+      <section>
+        <h2 className="text-2xl/7 uppercase">Icon</h2>
+        <div className="mt-6 ml-2.5">
+          <h3 className="leading-[23px] uppercase">Material Design Icons</h3>
+          <a
+            className="block text-xs/[14px] wrap-anywhere hover:underline"
+            href="https://fonts.google.com/icons"
+          >
             https://material.io/tools/icons/?style=baseline
           </a>
         </div>
       </section>
-      <section className={styles.fonts}>
-        <h2>Font</h2>
-        <div className={styles.entries}>
+      <section className="mt-12">
+        <h2 className="text-2xl/7 uppercase">Font</h2>
+        <div className="mt-6 ml-2 space-y-6">
           <div>
-            <p>Logo</p>
-            <h3>Raleway</h3>
-            <a href="https://fonts.google.com/specimen/Raleway">
+            <p className="text-xs/[14px] text-muted">Logo</p>
+            <h3 className="leading-[23px] uppercase">Raleway</h3>
+            <a
+              className="block text-xs/[14px] wrap-anywhere hover:underline"
+              href="https://fonts.google.com/specimen/Raleway"
+            >
               https://fonts.google.com/specimen/Raleway
             </a>
           </div>
           <div>
-            <p>Text</p>
-            <h3>Roboto</h3>
-            <a href="https://fonts.google.com/specimen/Roboto">
+            <p className="text-xs/[14px] text-muted">Text</p>
+            <h3 className="leading-[23px] uppercase">Roboto</h3>
+            <a
+              className="block text-xs/[14px] wrap-anywhere hover:underline"
+              href="https://fonts.google.com/specimen/Roboto"
+            >
               https://fonts.google.com/specimen/Roboto
             </a>
           </div>
         </div>
       </section>
-      <section className={styles.images}>
-        <h2>Image</h2>
-        <div className={styles.entries}>
-          <h3>Unsplash</h3>
-          <a href="https://unsplash.com/collections/9973363/craftsman">
+      <section className="mt-12">
+        <h2 className="text-2xl/7 uppercase">Image</h2>
+        <div className="mt-6 ml-2">
+          <h3 className="leading-[23px] uppercase">Unsplash</h3>
+          <a
+            className="block text-xs/[14px] wrap-anywhere hover:underline"
+            href="https://unsplash.com/collections/9973363/craftsman"
+          >
             https://unsplash.com/collections/9973363/craftsman
           </a>
         </div>

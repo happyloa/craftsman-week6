@@ -86,7 +86,7 @@ export default function DesignSystem() {
               key={title}
               className="flex flex-wrap items-center justify-between gap-2 py-3"
             >
-              <Link className="text-link" href={href}>
+              <Link className="text-brand hover:underline" href={href}>
                 {title}
               </Link>
               <span className="text-muted">{widths} px</span>
@@ -100,13 +100,16 @@ export default function DesignSystem() {
         </h2>
         <ul className="flex flex-wrap gap-x-5 gap-y-3">
           <li>
-            <a className="text-link" href="https://fonts.google.com/icons">
+            <a
+              className="text-brand hover:underline"
+              href="https://fonts.google.com/icons"
+            >
               Material Design Icons
             </a>
           </li>
           <li>
             <a
-              className="text-link"
+              className="text-brand hover:underline"
               href="https://fonts.google.com/specimen/Raleway"
             >
               Raleway
@@ -114,7 +117,7 @@ export default function DesignSystem() {
           </li>
           <li>
             <a
-              className="text-link"
+              className="text-brand hover:underline"
               href="https://fonts.google.com/specimen/Roboto"
             >
               Roboto
@@ -122,7 +125,7 @@ export default function DesignSystem() {
           </li>
           <li>
             <a
-              className="text-link"
+              className="text-brand hover:underline"
               href="https://github.com/hexschool/webLayoutTraining1st/tree/master/week6"
             >
               六角學院圖片素材

@@ -1,20 +1,14 @@
 "use client";
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState } from "react";
 import { money, products } from "../catalog";
-import {
-  cartTotals,
-  EmptyCheckout,
-  PolicyLinks,
-  Totals,
-  useShop,
-  type Cart,
-  type Shipping,
-} from "../shop";
+import { cartTotals, type Cart } from "../cart-model";
+import { Totals } from "../cart-panel";
+import { useShop, type Shipping } from "../shop";
+import { PolicyLinks } from "../store-interactions";
 import { Brand, ButtonLink, Icon } from "../ui";
-
+import { InformationForm } from "./information-form";
+import { PaymentForm } from "./payment-form";
 const sampleShipping: Shipping = {
   name: "Joanne Lin",
   email: "Joanne@mail.com",
@@ -22,24 +16,6 @@ const sampleShipping: Shipping = {
   country: "Taiwan",
   city: "Kaohsiung City 806",
   address: "3F., No. 2, Ln. 1, Hello 2nd Rd., Woohoo Dist.",
-};
-
-const countries: Record<string, string[]> = {
-  Taiwan: [
-    "Taipei City",
-    "New Taipei City",
-    "Taoyuan City",
-    "Taichung City",
-    "Tainan City",
-    "Kaohsiung City",
-    "Hsinchu City",
-    "Keelung City",
-    "Chiayi City",
-    "Other",
-  ],
-  Japan: ["Tokyo", "Osaka", "Kyoto", "Other"],
-  "United States": ["Los Angeles", "New York", "San Francisco", "Other"],
-  Other: ["Other"],
 };
 
 export function Checkout({
@@ -58,15 +34,22 @@ export function Checkout({
   const query = demo ? "?demo=1" : "";
   const order = demo ? sampleItems : items;
   return (
-    <main className="checkout-container">
-      <header className="checkout-header">
+    <main className="mx-auto w-[min(100%-30px,920px)]">
+      <h1 className="sr-only">{payment ? "Payment" : "Contact information"}</h1>
+      <header className="flex h-[61px] items-center md:h-[77px]">
         <Brand />
       </header>
-      <div className="checkout-grid">
+      <div className="md:grid md:grid-cols-[minmax(0,540fr)_minmax(0,350fr)] md:items-start md:gap-x-[30px]">
         <OrderSummary items={order} initiallyOpen={expandSummary} />
-        <div className="checkout-content">
-          <nav className="checkout-steps" aria-label="Checkout progress">
-            <Link href={"/cart" + query} className="text-link">
+        <div className="col-start-1 row-start-1">
+          <nav
+            className="mb-[19px] text-muted md:mb-[27px] [&_strong]:text-ink [&_a:hover]:underline"
+            aria-label="Checkout progress"
+          >
+            <Link
+              href={"/cart" + query}
+              className="text-brand underline-offset-2 focus-visible:underline contrast-more:underline"
+            >
               Cart
             </Link>
             <span aria-hidden="true"> &gt; </span>
@@ -93,7 +76,7 @@ export function Checkout({
           ) : (
             <InformationForm shipping={shipping} query={query} />
           )}
-          <PolicyLinks className="checkout-policies" />
+          <PolicyLinks className="mt-4 flex-col gap-4 border-t border-subtle pt-4 pb-[15px] text-muted md:mt-8 md:flex-row md:gap-6 md:pt-2 md:pb-4" />
         </div>
       </div>
     </main>
@@ -110,9 +93,12 @@ function OrderSummary({
   const [open, setOpen] = useState(initiallyOpen);
   const { entries, total } = cartTotals(items);
   return (
-    <aside className="order-summary" aria-label="Order summary">
+    <aside
+      className="col-start-2 row-start-1 rounded-control bg-surface max-md:mb-6 md:mt-[51px]"
+      aria-label="Order summary"
+    >
       <button
-        className="summary-toggle"
+        className="grid min-h-14 w-full grid-cols-[1fr_auto_24px] items-center gap-2 px-4 text-left md:hidden [&_svg]:text-brand"
         aria-expanded={open}
         aria-controls="order-summary-content"
         onClick={() => setOpen(!open)}
@@ -123,330 +109,39 @@ function OrderSummary({
       </button>
       <div
         id="order-summary-content"
-        className={"summary-content" + (open ? " summary-content--open" : "")}
+        className={`p-4 pb-1.5 md:p-5 wide-order:p-8 wide-order:pb-[31px] ${open ? "" : "max-md:hidden"}`}
       >
-        <ul className="summary-items">
+        <ul className="grid gap-4 border-b border-subtle pb-4 md:mb-2">
           {entries.map(([id, quantity]) => (
-            <li key={id}>
-              <img src={"/images/" + products[id].image} alt="" />
+            <li
+              className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 md:gap-2 wide-order:gap-4"
+              key={id}
+            >
+              <img
+                className="size-12 object-cover"
+                src={"/images/" + products[id].image}
+                alt=""
+              />
               <strong>
                 {products[id].name} ×{quantity}
               </strong>
-              <span>{money(products[id].price * quantity)}</span>
+              <span className="whitespace-nowrap">
+                {money(products[id].price * quantity)}
+              </span>
             </li>
           ))}
         </ul>
-        <Totals items={items} />
+        <Totals summary items={items} />
       </div>
     </aside>
   );
 }
 
-function InformationForm({
-  shipping,
-  query,
-}: {
-  shipping: Shipping | null;
-  query: string;
-}) {
-  const { setShipping } = useShop();
-  const router = useRouter();
-  const [country, setCountry] = useState(shipping?.country ?? "");
-  const [city, setCity] = useState(shipping?.city ?? "");
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    setShipping({
-      name: String(fields.get("name")).trim(),
-      email: String(fields.get("email")).trim(),
-      phone: String(fields.get("phone")).trim(),
-      country,
-      city,
-      address: String(fields.get("address")).trim(),
-    });
-    router.push("/checkout/payment" + query);
-  }
-
+function EmptyCheckout() {
   return (
-    <form onSubmit={submit}>
-      <fieldset className="contact-fields">
-        <legend>Contact information</legend>
-        <input
-          className="field"
-          type="email"
-          name="email"
-          aria-label="Email"
-          placeholder="Email"
-          autoComplete="email"
-          defaultValue={shipping?.email}
-          required
-        />
-        <label className="check-field">
-          <input type="checkbox" defaultChecked />
-          <span>Keep me up to date on news and special offers</span>
-        </label>
-      </fieldset>
-      <fieldset className="shipping-fields">
-        <legend>Shipping address</legend>
-        <div className="field-grid">
-          <input
-            className="field"
-            name="name"
-            aria-label="Name"
-            placeholder="Name"
-            autoComplete="shipping name"
-            defaultValue={shipping?.name}
-            required
-          />
-          <input
-            className="field"
-            type="tel"
-            name="phone"
-            aria-label="Phone"
-            placeholder="Phone"
-            autoComplete="shipping tel"
-            defaultValue={shipping?.phone}
-            required
-          />
-          <label className="select-field">
-            <span className="sr-only">Country/Region</span>
-            <select
-              className="field"
-              autoComplete="shipping country-name"
-              required
-              value={country}
-              onChange={(event) => {
-                setCountry(event.target.value);
-                setCity("");
-              }}
-            >
-              <option value="">Country/Region</option>
-              {Object.keys(countries).map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-            <Icon name="dropdown" />
-          </label>
-          <label className="select-field">
-            <span className="sr-only">City</span>
-            <select
-              className="field"
-              autoComplete="shipping address-level2"
-              required
-              value={city}
-              onChange={(event) => setCity(event.target.value)}
-            >
-              <option value="">City</option>
-              {(countries[country] ?? []).map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-            <Icon name="dropdown" />
-          </label>
-          <input
-            className="field field-wide"
-            name="address"
-            aria-label="Address"
-            placeholder="Address"
-            autoComplete="shipping street-address"
-            defaultValue={shipping?.address}
-            required
-          />
-        </div>
-      </fieldset>
-      <CheckoutActions
-        back={"/cart" + query}
-        backText="Return to cart"
-        submitText="Continue to payment"
-      />
-    </form>
-  );
-}
-
-function CheckoutActions({
-  back,
-  backText,
-  submitText,
-}: {
-  back: string;
-  backText: string;
-  submitText: string;
-}) {
-  return (
-    <div className="checkout-actions">
-      <Link href={back} className="text-link">
-        <Icon name="left" />
-        {backText}
-      </Link>
-      <button className="button" type="submit">
-        {submitText}
-      </button>
+    <div className="grid justify-items-start gap-4">
+      <p>Your cart is empty.</p>
+      <ButtonLink href="/products">Continue shopping</ButtonLink>
     </div>
-  );
-}
-
-function Disclosure({
-  id,
-  title,
-  short,
-  shortMobile,
-  initiallyOpen,
-  children,
-}: {
-  id: string;
-  title: string;
-  short: string;
-  shortMobile?: string;
-  initiallyOpen: boolean;
-  children: ReactNode;
-}) {
-  const [expanded, setExpanded] = useState(initiallyOpen);
-  return (
-    <div
-      className={
-        "payment-disclosure" + (expanded ? " payment-disclosure--open" : "")
-      }
-    >
-      <button
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={id}
-        onClick={() => setExpanded(!expanded)}
-      >
-        <span>{title}</span>
-        <span
-          className={
-            shortMobile ? "disclosure-short desktop-only" : "disclosure-short"
-          }
-        >
-          {short}
-        </span>
-        {shortMobile && (
-          <span className="disclosure-short mobile-only">{shortMobile}</span>
-        )}
-        <Icon name="down" className={expanded ? "rotate-180" : ""} />
-      </button>
-      <div id={id} className="disclosure-details" hidden={!expanded}>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function PaymentForm({
-  shipping,
-  query,
-  initiallyExpanded,
-}: {
-  shipping: Shipping | null;
-  query: string;
-  initiallyExpanded: boolean;
-}) {
-  const { clearCart, setShipping } = useShop();
-  const router = useRouter();
-  const back = "/checkout/information" + query;
-  if (!shipping)
-    return (
-      <div className="empty-checkout">
-        <p>Add your contact and shipping information to continue.</p>
-        <ButtonLink href={back}>Return to information</ButtonLink>
-      </div>
-    );
-  const fullAddress = [shipping.address, shipping.city, shipping.country].join(
-    ", ",
-  );
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    event.currentTarget.reset();
-    clearCart(Boolean(query));
-    setShipping(null);
-    router.push("/checkout/complete");
-  }
-
-  return (
-    <form onSubmit={submit}>
-      <section
-        className="payment-details"
-        aria-labelledby="payment-info-heading"
-      >
-        <h1 id="payment-info-heading">Information</h1>
-        <div className="payment-disclosures">
-          <Disclosure
-            id="contact-details"
-            title="Contact"
-            short={[shipping.name, shipping.email, shipping.phone].join(" / ")}
-            shortMobile={shipping.email}
-            initiallyOpen={initiallyExpanded}
-          >
-            <p>
-              {shipping.name}
-              <br />
-              {shipping.email}
-              <br />
-              {shipping.phone}
-            </p>
-          </Disclosure>
-          <Disclosure
-            id="shipping-details"
-            title="Ship to"
-            short={fullAddress}
-            initiallyOpen={initiallyExpanded}
-          >
-            <p>{fullAddress}</p>
-          </Disclosure>
-        </div>
-      </section>
-      <fieldset>
-        <legend>Credit Card</legend>
-        <p id="demo-card-note" className="sr-only">
-          Demo only. Use a fictional card number. No payment will be processed.
-        </p>
-        <div className="field-grid">
-          <input
-            className="field field-wide"
-            aria-label="Card number"
-            placeholder="Card number"
-            aria-describedby="demo-card-note"
-            inputMode="numeric"
-            autoComplete="off"
-            pattern="[0-9 ]{13,23}"
-            required
-          />
-          <input
-            className="field field-wide"
-            aria-label="Name on card"
-            placeholder="Name on card"
-            autoComplete="off"
-            required
-          />
-          <input
-            className="field"
-            aria-label="Expiration date (MM / YY)"
-            placeholder="Expiration date (MM / YY)"
-            autoComplete="off"
-            inputMode="numeric"
-            pattern="(0[1-9]|1[0-2]) */ *[0-9]{2}"
-            required
-          />
-          <input
-            className="field"
-            aria-label="Security code"
-            placeholder="Security code"
-            type="password"
-            autoComplete="off"
-            inputMode="numeric"
-            pattern="[0-9]{3,4}"
-            required
-          />
-        </div>
-      </fieldset>
-      <CheckoutActions
-        back={back}
-        backText="Return to information"
-        submitText="Pay now"
-      />
-    </form>
   );
 }

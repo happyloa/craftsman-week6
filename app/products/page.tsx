@@ -1,7 +1,8 @@
+import { Footer } from "../footer";
 import type { Metadata } from "next";
 import { findCategory } from "../catalog";
-import { Header } from "../shop";
-import { Catalog, Footer } from "../storefront";
+import { Header } from "../header";
+import { Catalog } from "../storefront";
 
 export const metadata: Metadata = { title: "Product" };
 

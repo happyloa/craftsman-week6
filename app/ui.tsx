@@ -39,23 +39,40 @@ export function Icon({
 
 export function Brand({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`brand ${className}`}>
+    <Link
+      href="/"
+      className={`inline-block w-max font-brand text-2xl/[29px] font-black italic ${className}`}
+    >
       Craftsman
     </Link>
   );
 }
 
+const priceStyles = {
+  inline: "inline-flex items-baseline gap-2",
+  card: "flex items-baseline gap-2 leading-[19px]",
+  catalog: "flex items-baseline gap-2 text-sm/[19px] md:text-base/[19px]",
+  cart: "inline-flex items-baseline gap-2 text-sm/4 text-muted md:text-base/[19px] [&_del]:text-[12px] md:[&_del]:text-[14px]",
+  detail:
+    "flex flex-col-reverse items-end text-2xl/7 font-bold [&_del]:text-base/[22px] [&_del]:font-normal",
+};
 export function Price({
   amount,
   previous,
+  variant = "inline",
 }: {
   amount: number;
   previous?: number;
+  variant?: keyof typeof priceStyles;
 }) {
   return (
-    <span className="prices">
+    <span className={priceStyles[variant]}>
       <span>{money(amount)}</span>
-      {previous !== undefined && <del>{money(previous)}</del>}
+      {previous !== undefined && (
+        <del className="text-subtle contrast-more:text-muted">
+          {money(previous)}
+        </del>
+      )}
     </span>
   );
 }

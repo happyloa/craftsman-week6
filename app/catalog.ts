@@ -1,3 +1,4 @@
+// The XD navigation shows the full collection counts. Only the sample items have detail pages.
 export const categories = [
   { name: "All", count: 24 },
   { name: "Bowl", count: 10 },
@@ -40,6 +41,7 @@ export const products = {
   },
   "sumo-vase": {
     name: "Sumo Vase",
+    featuredName: "Brotherhood Vase",
     category: "Vase",
     image: "img-5.jpg",
     price: 4800,
@@ -77,6 +79,7 @@ export const products = {
   string,
   {
     name: string;
+    featuredName?: string;
     category: string;
     image: string;
     price: number;
@@ -86,7 +89,10 @@ export const products = {
 >;
 
 export type ProductId = keyof typeof products;
-export type Product = (typeof products)[ProductId] & { oldPrice?: number };
+export type Product = (typeof products)[ProductId] & {
+  oldPrice?: number;
+  featuredName?: string;
+};
 export type Category = (typeof categories)[number]["name"];
 export const productIds = Object.keys(products) as ProductId[];
 export const money = (amount: number) => `NT$${amount.toLocaleString("en-US")}`;

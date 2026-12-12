@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CartPreview, Header } from "../shop";
+import { CartPreview } from "../shop";
+import { Header } from "../header";
 import { ProductDetail } from "../storefront";
 
 export const metadata: Metadata = { title: "Cart List" };
@@ -12,7 +13,7 @@ export default async function CartPage({
   const { demo } = await searchParams;
   return (
     <>
-      <div className="cart-preview-background" inert>
+      <div className="fixed inset-0 overflow-hidden" inert>
         <Header />
         <main>
           <ProductDetail id="tatami-cup" related={false} />

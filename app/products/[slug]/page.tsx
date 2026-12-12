@@ -1,8 +1,9 @@
+import { Footer } from "../../footer";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { productIds, products, type ProductId } from "../../catalog";
-import { Header } from "../../shop";
-import { Footer, ProductDetail } from "../../storefront";
+import { Header } from "../../header";
+import { ProductDetail } from "../../storefront";
 
 type Props = { params: Promise<{ slug: string }> };
 

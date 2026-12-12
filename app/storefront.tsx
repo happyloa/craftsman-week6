@@ -9,38 +9,16 @@ import {
   type Product,
   type ProductId,
 } from "./catalog";
-import { NewsletterForm, PolicyLinks, PurchaseControls } from "./shop";
-import { Brand, Price } from "./ui";
-
-export function Footer() {
-  return (
-    <footer id="contact">
-      <section className="newsletter" aria-labelledby="newsletter-heading">
-        <div className="site-container newsletter-inner">
-          <h2 id="newsletter-heading">
-            Subscribe for news
-            <br />
-            and special offers!
-          </h2>
-          <NewsletterForm />
-        </div>
-      </section>
-      <div className="footer-bar">
-        <div className="site-container footer-inner">
-          <Brand />
-          <p>© 2020. All Rights Reserved.</p>
-          <PolicyLinks />
-        </div>
-      </div>
-    </footer>
-  );
-}
+import { PurchaseControls } from "./shop";
+import { Price } from "./ui";
 
 type CardOptions = {
   home?: boolean;
   hideOnMobile?: boolean;
   catalog?: boolean;
+  masonry?: boolean;
 };
+// Desktop grid starts from the XD artboard, in one-pixel rows.
 const positions: Record<ProductId, [number, number]> = {
   "tatami-cup": [1, 1],
   "hana-vase": [2, 1],
@@ -73,31 +51,66 @@ function ProductCard({
   return (
     <li
       className={[
-        "product-card",
-        options.catalog && "catalog-card",
-        options.hideOnMobile && "catalog-desktop-extra",
+        "min-w-0",
+        !options.catalog &&
+          "flex-[0_0_min(240px,76vw)] snap-start md:basis-[min(350px,80vw)]",
+        options.masonry &&
+          "lg:[grid-column:var(--card-column)] lg:[grid-row:var(--card-row)/span_var(--card-span)]",
+        options.hideOnMobile && "max-lg:hidden",
+        !options.catalog &&
+          !options.home &&
+          id === "couple-collection" &&
+          "max-md:hidden",
+        !options.catalog &&
+          !options.home &&
+          id === "baifan-bowl" &&
+          "max-md:[&_del]:hidden",
       ]
         .filter(Boolean)
         .join(" ")}
-      style={style}
-      data-product={id}
+      style={options.masonry ? style : undefined}
       data-aos={options.catalog ? "fade-up" : undefined}
     >
-      <Link href={"/products/" + id}>
-        <div className="product-card-image">
+      <Link
+        className="block focus-visible:-outline-offset-2"
+        href={"/products/" + id}
+      >
+        <div
+          className={
+            "relative aspect-square " +
+            (options.masonry
+              ? "lg:h-(--card-height) lg:aspect-auto"
+              : options.catalog
+                ? "max-h-[350px]"
+                : "")
+          }
+        >
           <img
+            className="size-full object-cover"
             src={"/images/" + product.image}
             alt=""
             loading={row === 1 && options.catalog ? "eager" : "lazy"}
           />
-          {previousPrice && <span className="sale-label">On Sale</span>}
+          {previousPrice && (
+            <span className="absolute top-1.5 right-2 text-sm/[21px] font-bold text-white md:top-3.5 md:right-4">
+              On Sale
+            </span>
+          )}
         </div>
-        <h3>
-          {options.home && id === "sumo-vase"
-            ? "Brotherhood Vase"
-            : product.name}
+        <h3
+          className={
+            options.catalog
+              ? "mt-[5px] text-xl/7 md:mt-1 md:text-product"
+              : "mt-1 text-product"
+          }
+        >
+          {options.home ? (product.featuredName ?? product.name) : product.name}
         </h3>
-        <Price amount={product.price} previous={previousPrice} />
+        <Price
+          variant={options.catalog ? "catalog" : "card"}
+          amount={product.price}
+          previous={previousPrice}
+        />
       </Link>
     </li>
   );
@@ -112,7 +125,7 @@ export function ProductRail({
 }) {
   return (
     <ul
-      className="product-rail"
+      className="flex snap-x snap-proximity gap-4 overflow-x-auto scroll-px-(--container-inset) px-(--container-inset) [scrollbar-width:none] md:gap-[30px]"
       aria-label={home ? "Featured products" : "Related products"}
       tabIndex={0}
     >
@@ -143,27 +156,33 @@ export function Catalog({
         : ["sumo-vase" as const];
   return (
     <>
-      <nav className="categories" aria-label="Product categories">
-        <ul className="site-container">
+      <nav className="bg-surface" aria-label="Product categories">
+        <ul className="site-container flex min-h-[51px] items-center gap-6 overflow-x-auto [scrollbar-width:none] md:min-h-[76px] md:gap-10">
           {categories.map(({ name, count }) => (
             <li key={name}>
               <Link
+                className="whitespace-nowrap text-base/[19px] text-muted hover:text-brand aria-[current=page]:font-bold aria-[current=page]:text-brand contrast-more:aria-[current=page]:text-brand-hover md:text-2xl/7"
                 href={catalogHref(name)}
                 aria-current={category === name ? "page" : undefined}
               >
                 {name}
-                <sup>{count}</sup>
+                <sup className="static align-super text-[0.6em] leading-[0]">
+                  {count}
+                </sup>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <div className="site-container catalog">
+      <div className="site-container pt-6 pb-12 md:pt-12 md:pb-18">
         <h1 className="sr-only">
           Products{category === "All" ? "" : " – " + category}
         </h1>
         <ul
-          className={"catalog-grid" + (masonry ? " catalog-grid--masonry" : "")}
+          className={
+            "grid grid-cols-2 gap-x-2 gap-y-6 md:gap-x-[30px] md:gap-y-12 lg:grid-cols-3 " +
+            (masonry ? "lg:h-[1343px] lg:auto-rows-[1px] lg:gap-y-0" : "")
+          }
         >
           {visible.map((id) => (
             <ProductCard
@@ -171,17 +190,21 @@ export function Catalog({
               id={id}
               options={{
                 catalog: true,
+                masonry,
                 hideOnMobile: masonry && id === "couple-collection",
-                home: page === 3,
               }}
             />
           ))}
         </ul>
         {category === "All" && (
-          <nav className="pagination" aria-label="Catalog pages">
+          <nav
+            className="mt-12 flex justify-center gap-8 text-2xl/7 md:mt-18"
+            aria-label="Catalog pages"
+          >
             {[1, 2, 3].map((number) => (
               <Link
                 key={number}
+                className="aria-[current=page]:font-bold aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:underline-offset-2"
                 href={catalogHref(category, number)}
                 aria-label={"Page " + number}
                 aria-current={number === page ? "page" : undefined}
@@ -210,18 +233,26 @@ export function ProductDetail({
     : productIds.filter((item) => item !== id).slice(0, 4);
   return (
     <>
-      <div className="site-container detail">
-        <div className="detail-main">
-          <div className="detail-photo">
+      <div className="site-container md:pt-12">
+        <div className="flex flex-col items-start md:grid md:grid-cols-12 md:gap-x-[30px]">
+          <div className="relative max-md:-mx-[15px] max-md:aspect-square max-md:w-[calc(100%+30px)] md:col-span-8 md:col-start-1 md:row-start-1 md:h-[442px]">
             <img
+              className="size-full object-cover"
               src={"/images/" + (tatami ? "tatami-detail.jpg" : product.image)}
               alt={product.name}
               fetchPriority="high"
             />
-            {product.oldPrice && <span className="sale-label">On Sale</span>}
+            {product.oldPrice && (
+              <span className="absolute top-3.5 right-4 text-sm/[21px] font-bold text-white md:top-[22px] md:right-auto md:left-6">
+                On Sale
+              </span>
+            )}
           </div>
-          <div className="purchase-box">
-            <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <div className="z-1 -mt-[35px] grid grid-cols-[minmax(0,150px)_1fr] gap-x-2 bg-white p-4 max-md:w-full md:col-start-8 md:col-end-13 md:row-start-1 md:mt-[75px] md:grid-cols-[120px_1fr] md:p-8 md:pr-0 lg:grid-cols-[140px_1fr]">
+            <nav
+              className="col-span-full text-muted [&_a:hover]:underline"
+              aria-label="Breadcrumb"
+            >
               <Link href="/">Home</Link>
               <span> / </span>
               <Link href="/products">Product</Link>
@@ -230,21 +261,27 @@ export function ProductDetail({
                 {product.category}
               </Link>
             </nav>
-            <h1>{product.name}</h1>
-            <div className="purchase-price">
-              <Price amount={product.price} previous={product.oldPrice} />
+            <h1 className="col-span-full mt-[3px] mb-4 text-[32px]/[38px] md:mt-2 md:mb-0 md:text-[42px]/[57px] lg:text-[48px]">
+              {product.name}
+            </h1>
+            <div className="justify-self-end max-md:col-start-2 max-md:row-start-3 max-md:self-end md:col-span-full md:mt-[15px] md:mb-6">
+              <Price
+                variant="detail"
+                amount={product.price}
+                previous={product.oldPrice}
+              />
             </div>
             <PurchaseControls key={id} id={id} />
           </div>
         </div>
-        <div className="detail-description">
-          <p>
+        <div className="mt-6 md:mt-12 md:grid md:grid-cols-12 md:gap-x-[30px]">
+          <p className="md:col-span-5 md:text-xl/[30px]">
             {tatami
               ? "This beautiful light grey cup comes from Taiwan. Add some minimalist scenes to your lifetime and use this cup for tea, coffee, dessert, or to place small items as a dish tray."
               : product.name +
                 " is a ceramic piece from the CRAFTsMAN collection, made in Taiwan for use at home."}
           </p>
-          <ul>
+          <ul className="mt-4 text-sm/[21px] text-muted md:col-span-4 md:col-start-6 md:mt-0 md:text-base">
             <li>Made in Taiwan</li>
             {tatami && (
               <>
@@ -257,11 +294,14 @@ export function ProductDetail({
       </div>
       {related && (
         <section
-          className="related"
+          className="mt-12 pb-12 md:mt-18 md:pb-18"
           aria-labelledby="related-heading"
           data-aos="fade-up"
         >
-          <h2 className="site-container" id="related-heading">
+          <h2
+            className="site-container mb-4 text-[32px]/[38px] md:mb-6 md:leading-[46px]"
+            id="related-heading"
+          >
             You might also like…
           </h2>
           <ProductRail items={recommended} />
